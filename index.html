@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shashank — Business Analyst & Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0f;
+  --paper:#f5f3ee;
+  --cream:#ede9e1;
+  --gold:#b8975a;
+  --gold2:#d4b483;
+  --gold3:#f0d9a8;
+  --teal:#2a7a6a;
+  --teal2:#3d9b88;
+  --text:#1a1814;
+  --muted:#7a7060;
+  --light:#9e9080;
+  --border:rgba(184,151,90,0.2);
+  --border2:rgba(184,151,90,0.08);
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--text);
+  font-family:'Outfit',sans-serif;font-weight:300;
+  line-height:1.7;overflow-x:hidden;cursor:none;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;
+}
+.cursor{position:fixed;width:10px;height:10px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.15s ease;mix-blend-mode:multiply}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transition:all 0.35s cubic-bezier(0.175,0.885,0.32,1.275);opacity:0.6}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:22px 64px;display:flex;justify-content:space-between;align-items:center;transition:all 0.4s ease}
+nav.scrolled{background:rgba(245,243,238,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);letter-spacing:0.06em;text-decoration:none}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:400;transition:color 0.3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 64px 80px;position:relative;overflow:hidden}
+.hero-geo{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-geo svg{width:100%;height:100%;position:absolute;top:0;left:0}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.orb-1{width:700px;height:700px;background:radial-gradient(circle,rgba(184,151,90,0.14) 0%,transparent 65%);top:-200px;right:-100px;animation:drift1 14s ease-in-out infinite}
+.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(42,122,106,0.09) 0%,transparent 65%);bottom:-100px;left:0;animation:drift2 18s ease-in-out infinite}
+.orb-3{width:300px;height:300px;background:radial-gradient(circle,rgba(184,151,90,0.08) 0%,transparent 65%);top:40%;left:40%;animation:drift3 22s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.08)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.12)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-20px)}66%{transform:translate(-20px,20px)}}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--border);pointer-events:none}
+.ring-1{width:600px;height:600px;top:-200px;right:-150px;animation:spin 40s linear infinite}
+.ring-2{width:400px;height:400px;top:-100px;right:-50px;animation:spin 30s linear infinite reverse;border-style:dashed}
+.ring-3{width:200px;height:200px;top:50px;right:150px;animation:spin 20s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:80px;align-items:center;position:relative;z-index:2;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);padding:7px 18px;border-radius:100px;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:36px;box-shadow:0 2px 20px rgba(184,151,90,0.1);animation:fadeUp 0.8s ease both}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:blink 2s ease infinite;box-shadow:0 0 6px var(--teal2)}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--teal2)}50%{opacity:0.4;box-shadow:none}}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,6.5vw,5.5rem);font-weight:300;line-height:1.0;letter-spacing:-0.02em;margin-bottom:6px;animation:fadeUp 0.9s 0.1s ease both}
+.hero-name-last{font-style:italic;color:var(--gold);display:block}
+.hero-role{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:28px;animation:fadeUp 0.9s 0.15s ease both}
+.hero-desc{font-size:1.05rem;color:var(--muted);max-width:540px;margin-bottom:48px;line-height:1.85;font-weight:300;animation:fadeUp 1s 0.2s ease both}
+.hero-desc strong{color:var(--text);font-weight:500}
+.hero-stats{display:flex;gap:0;margin-bottom:52px;animation:fadeUp 1s 0.25s ease both}
+.stat{padding:20px 32px 20px 0;border-right:1px solid var(--border);margin-right:32px}
+.stat:last-child{border-right:none;margin-right:0}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--gold);line-height:1;display:block}
+.stat-key{font-size:0.72rem;color:var(--light);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px;display:block}
+.hero-cta{display:flex;gap:14px;animation:fadeUp 1s 0.3s ease both}
+.btn-fill{background:var(--ink);color:var(--paper);padding:14px 32px;border-radius:8px;text-decoration:none;font-size:0.88rem;font-weight:500;letter-spacing:0.04em;transition:all 0.3s;box-shadow:0 4px 24px rgba(10,10,15,0.15)}
+.btn-fill:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 8px 30px rgba(184,151,90,0.3)}
+.btn-line{border:1px solid var(--border);color:var(--text);padding:14px 32px;border-radius:8px;text-decoration:none;font-size:0.88rem;font-weight:400;letter-spacing:0.04em;transition:all 0.3s;background:var(--white)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 20px 80px rgba(10,10,15,0.08);position:relative;animation:fadeUp 1s 0.35s ease both}
+.hero-card::before{content:'';position:absolute;inset:0;border-radius:24px;background:linear-gradient(135deg,rgba(184,151,90,0.04) 0%,transparent 60%)}
+.hero-card-tag{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;opacity:0.8}
+.card-metric{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border2)}
+.card-metric:last-of-type{border-bottom:none}
+.metric-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.mi-gold{background:rgba(184,151,90,0.12)}
+.mi-teal{background:rgba(42,122,106,0.1)}
+.mi-ink{background:rgba(10,10,15,0.06)}
+.metric-info-val{font-weight:600;font-size:1rem;color:var(--text)}
+.metric-info-desc{font-size:0.76rem;color:var(--light)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SECTIONS */
+section{padding:110px 64px;position:relative}
+.container{max-width:1100px;margin:0 auto}
+.s-label{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.s-label::before{content:'';width:24px;height:1px;background:var(--gold);opacity:0.6}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:400;letter-spacing:-0.02em;margin-bottom:64px;line-height:1.1}
+.s-title em{color:var(--gold);font-style:italic}
+
+/* ABOUT */
+#about{background:var(--ink);color:var(--paper)}
+#about .s-label{color:var(--gold2)}
+#about .s-title{color:var(--paper)}
+#about .s-title em{color:var(--gold2)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text p{color:rgba(245,243,238,0.6);margin-bottom:22px;font-size:1rem;line-height:1.9}
+.about-text p strong{color:var(--paper);font-weight:500}
+.dark-card{background:rgba(255,255,255,0.04);border:1px solid rgba(184,151,90,0.15);border-radius:20px;padding:32px;margin-bottom:20px;transition:all 0.35s}
+.dark-card:hover{background:rgba(255,255,255,0.06);border-color:rgba(184,151,90,0.35);transform:translateY(-2px)}
+.dark-card-title{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold2);margin-bottom:20px;opacity:0.9}
+.award-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.award-row:last-child{margin-bottom:0}
+.award-pip{width:28px;height:28px;border-radius:8px;background:rgba(184,151,90,0.15);display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;margin-top:2px}
+.award-text{font-size:0.9rem;color:rgba(245,243,238,0.75);line-height:1.5}
+.award-text strong{color:var(--paper);display:block;font-weight:500;font-size:0.92rem}
+.cert-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(184,151,90,0.1)}
+.cert-row:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.cert-icon{width:34px;height:34px;border-radius:10px;background:rgba(42,122,106,0.2);display:flex;align-items:center;justify-content:center;font-size:0.85rem;flex-shrink:0;margin-top:2px}
+.cert-name{font-size:0.9rem;color:var(--paper);font-weight:500;line-height:1.4;margin-bottom:4px}
+.cert-provider{font-size:0.76rem;color:rgba(245,243,238,0.45)}
+.cert-link{display:inline-flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--gold2);text-decoration:none;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;margin-top:6px;transition:color 0.2s}
+.cert-link:hover{color:var(--gold3)}
+.cert-link::after{content:'↗';font-size:0.7rem}
+
+/* EXPERIENCE */
+#experience{background:var(--paper)}
+.exp-wrap{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 8px 60px rgba(10,10,15,0.06)}
+.exp-header{padding:48px 56px 40px;border-bottom:1px solid var(--border2);display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px}
+.exp-role{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-bottom:4px}
+.exp-co{font-size:0.88rem;color:var(--gold);font-weight:500;letter-spacing:0.04em}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--muted);background:var(--cream);padding:8px 16px;border-radius:100px;border:1px solid var(--border);white-space:nowrap}
+.exp-body{padding:48px 56px}
+.exp-item{display:grid;grid-template-columns:auto 1fr;gap:0 28px;margin-bottom:32px;position:relative}
+.exp-item:last-child{margin-bottom:0}
+.exp-item::before{content:'';position:absolute;left:6px;top:28px;bottom:-32px;width:1px;background:var(--border)}
+.exp-item:last-child::before{display:none}
+.exp-dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--gold);background:var(--white);margin-top:5px;flex-shrink:0;position:relative;z-index:1;transition:all 0.3s}
+.exp-item:hover .exp-dot{background:var(--gold);box-shadow:0 0 0 4px rgba(184,151,90,0.15)}
+.exp-item-text{font-size:0.97rem;color:var(--muted);line-height:1.8}
+.exp-item-text strong{color:var(--text);font-weight:500}
+
+/* IMPACT */
+#impact{background:var(--cream);overflow:hidden}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.impact-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:40px 32px;text-align:center;position:relative;overflow:hidden;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+.impact-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 24px 60px rgba(184,151,90,0.15);border-color:var(--gold)}
+.impact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--gold),var(--teal2));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.impact-card:hover::before{transform:scaleX(1)}
+.impact-card-bg{position:absolute;bottom:-20px;right:-20px;font-size:6rem;opacity:0.03;pointer-events:none;line-height:1}
+.impact-num{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:600;color:var(--gold);line-height:1;margin-bottom:10px;display:block}
+.impact-label{font-size:0.85rem;color:var(--muted);line-height:1.5}
+
+/* MARQUEE */
+#platforms{background:var(--ink);padding:60px 0;overflow:hidden}
+.marquee-heading{text-align:center;font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(245,243,238,0.3);margin-bottom:36px}
+.marquee-wrap{position:relative;overflow:hidden}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:160px;z-index:2;pointer-events:none}
+.marquee-wrap::before{left:0;background:linear-gradient(to right,var(--ink),transparent)}
+.marquee-wrap::after{right:0;background:linear-gradient(to left,var(--ink),transparent)}
+.marquee-row{display:flex;gap:12px;margin-bottom:12px;animation:marqueeL 35s linear infinite}
+.marquee-row:nth-child(2){animation-direction:reverse;animation-duration:42s;margin-bottom:0}
+.marquee-row:hover{animation-play-state:paused}
+@keyframes marqueeL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pill{background:rgba(255,255,255,0.05);border:1px solid rgba(184,151,90,0.12);padding:9px 20px;border-radius:100px;font-size:0.83rem;color:rgba(245,243,238,0.55);white-space:nowrap;flex-shrink:0;transition:all 0.25s;cursor:default}
+.pill:hover{background:rgba(184,151,90,0.12);color:var(--gold2);border-color:rgba(184,151,90,0.35)}
+
+/* SKILLS */
+#skills{background:var(--paper)}
+.skills-layout{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.skill-block{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:36px;transition:all 0.35s}
+.skill-block:hover{border-color:rgba(184,151,90,0.4);box-shadow:0 8px 40px rgba(184,151,90,0.08);transform:translateY(-3px)}
+.skill-block-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;margin-bottom:20px;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--cream);border:1px solid var(--border);padding:5px 14px;border-radius:100px;font-size:0.8rem;color:var(--muted);transition:all 0.2s;cursor:default}
+.tag:hover{background:rgba(184,151,90,0.1);border-color:var(--gold);color:var(--gold)}
+
+/* CONTACT */
+#contact{background:var(--ink);text-align:center}
+#contact .s-label{color:var(--gold2);justify-content:center}
+#contact .s-label::before{display:none}
+#contact .s-title{color:var(--paper)}
+#contact .s-title em{color:var(--gold2)}
+.contact-desc{color:rgba(245,243,238,0.5);font-size:1.05rem;max-width:500px;margin:0 auto 56px}
+.contact-cards{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.c-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1px solid rgba(184,151,90,0.15);padding:18px 28px;border-radius:14px;text-decoration:none;color:rgba(245,243,238,0.7);font-size:0.9rem;transition:all 0.3s}
+.c-card:hover{background:rgba(184,151,90,0.1);border-color:rgba(184,151,90,0.4);color:var(--gold2);transform:translateY(-3px);box-shadow:0 12px 40px rgba(184,151,90,0.1)}
+.c-icon{font-size:1.2rem}
+footer{background:var(--ink);border-top:1px solid rgba(184,151,90,0.1);padding:28px 64px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.f-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(245,243,238,0.35)}
+.f-copy{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:rgba(245,243,238,0.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}
+.reveal-d2{transition-delay:0.2s}
+
+@media(max-width:960px){
+  nav{padding:18px 28px}.nav-links{gap:24px}
+  section{padding:80px 28px}.hero{padding:110px 28px 70px}
+  .hero-inner{grid-template-columns:1fr;gap:48px}.hero-card{display:none}
+  .about-layout{grid-template-columns:1fr;gap:40px}
+  .impact-grid{grid-template-columns:1fr 1fr}
+  .skills-layout{grid-template-columns:1fr}
+  footer{padding:24px 28px;flex-direction:column;gap:8px;text-align:center}
+}
+@media(max-width:600px){
+  .nav-links{display:none}.impact-grid{grid-template-columns:1fr}
+  .hero-stats{flex-direction:column;gap:12px}
+  .stat{border-right:none;margin-right:0;padding:12px 0;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">CVS</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-geo">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="opacity:0.4">
+      <line x1="0" y1="150" x2="1440" y2="150" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.12"/>
+      <line x1="0" y1="300" x2="1440" y2="300" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.08"/>
+      <line x1="0" y1="450" x2="1440" y2="450" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.06"/>
+      <line x1="0" y1="600" x2="1440" y2="600" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.06"/>
+      <line x1="240" y1="0" x2="240" y2="900" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.08"/>
+      <line x1="480" y1="0" x2="480" y2="900" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.06"/>
+      <line x1="960" y1="0" x2="960" y2="900" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.06"/>
+      <line x1="1200" y1="0" x2="1200" y2="900" stroke="#b8975a" stroke-width="0.5" stroke-opacity="0.08"/>
+      <polygon points="1100,60 1160,120 1100,180 1040,120" fill="none" stroke="#b8975a" stroke-width="0.8" stroke-opacity="0.15">
+        <animateTransform attributeName="transform" type="rotate" from="0 1100 120" to="360 1100 120" dur="20s" repeatCount="indefinite"/>
+      </polygon>
+      <polygon points="1300,200 1340,240 1300,280 1260,240" fill="none" stroke="#2a7a6a" stroke-width="0.8" stroke-opacity="0.2">
+        <animateTransform attributeName="transform" type="rotate" from="360 1300 240" to="0 1300 240" dur="15s" repeatCount="indefinite"/>
+      </polygon>
+      <circle cx="1380" cy="380" r="60" fill="none" stroke="#b8975a" stroke-width="0.6" stroke-opacity="0.1" stroke-dasharray="4 8">
+        <animateTransform attributeName="transform" type="rotate" from="0 1380 380" to="360 1380 380" dur="25s" repeatCount="indefinite"/>
+      </circle>
+      <g fill="#b8975a" opacity="0.12">
+        <circle cx="720" cy="80" r="2"/><circle cx="800" cy="80" r="2"/><circle cx="880" cy="80" r="2"/>
+        <circle cx="720" cy="160" r="2"/><circle cx="800" cy="160" r="2"/><circle cx="880" cy="160" r="2"/>
+        <circle cx="720" cy="240" r="2"/><circle cx="800" cy="240" r="2"/><circle cx="880" cy="240" r="2"/>
+      </g>
+    </svg>
+  </div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <div class="ring ring-3"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open to Opportunities &middot; Anywhere
+      </div>
+      <h1 class="hero-name">
+        Chada Venkatesh
+        <span class="hero-name-last">Shashank</span>
+      </h1>
+      <div class="hero-role">Business Analyst &amp; Product Manager</div>
+      <p class="hero-desc">
+        Bridging the gap between <strong>complex business problems</strong> and <strong>elegant product solutions</strong> &mdash; across payments, integrations, compliance, and enterprise SaaS at global scale.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">20K+</span><span class="stat-key">Global Outlets</span></div>
+        <div class="stat"><span class="stat-val">80+</span><span class="stat-key">Integrations</span></div>
+        <div class="stat"><span class="stat-val">30%</span><span class="stat-key">&#x2193; Failures</span></div>
+        <div class="stat"><span class="stat-val">25%</span><span class="stat-key">Faster Releases</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:shashanklfs3407@gmail.com" class="btn-fill">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/chvshashank/" target="_blank" class="btn-line">LinkedIn &#x2197;</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-tag">// Key Achievements</div>
+      <div class="card-metric">
+        <div class="metric-icon mi-gold">&#x26A1;</div>
+        <div class="metric-info"><div class="metric-info-val">Fastest Debutant</div><div class="metric-info-desc">Restroworks, 2023</div></div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-icon mi-teal">&#x1F3C6;</div>
+        <div class="metric-info"><div class="metric-info-val">Top Service Employee</div><div class="metric-info-desc">2025 &amp; 2026</div></div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-icon mi-ink">&#x1F4CA;</div>
+        <div class="metric-info"><div class="metric-info-val">100% Compliance</div><div class="metric-info-desc">BIR Philippines Reporting</div></div>
+      </div>
+      <div class="card-metric">
+        <div class="metric-icon mi-gold">&#x1F517;</div>
+        <div class="metric-info"><div class="metric-info-val">80+ Integrations</div><div class="metric-info-desc">Across 10,000+ customers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="s-label">001 &mdash; About</div>
+    <h2 class="s-title">The person behind<br>the <em>product</em></h2>
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <p>I'm a Business Analyst &amp; Product Manager with <strong>2+ years at Restroworks</strong>, a global POS SaaS platform powering enterprise restaurant brands across India, the USA, and the UAE.</p>
+        <p>My work lives at the intersection of <strong>client discovery, product strategy, and technical delivery</strong> &mdash; translating messy, real-world business problems into structured requirements that teams can actually build.</p>
+        <p>I've designed <strong>payment workflows with Fiserv</strong>, built compliance-driven <strong>BIR tax reporting for the Philippines</strong>, and managed 80+ integrations across e-commerce, accounting, and delivery platforms &mdash; all while keeping enterprise clients across 20,000+ outlets happy and growing.</p>
+        <p>Flat hierarchies taught me to <strong>own things completely</strong> &mdash; from discovery call to go-live to post-launch KPI review. I thrive where structure needs to be invented, not inherited.</p>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="dark-card">
+          <div class="dark-card-title">&#x1F3C6; Awards &amp; Recognition</div>
+          <div class="award-row">
+            <div class="award-pip">&#x26A1;</div>
+            <div class="award-text"><strong>Fastest Debutant</strong>Recognized for fastest impact in the first quarter at Restroworks</div>
+          </div>
+          <div class="award-row">
+            <div class="award-pip">&#x2B50;</div>
+            <div class="award-text"><strong>Top Service Employee &mdash; 2025</strong>Awarded for exceptional client outcomes and cross-functional leadership</div>
+          </div>
+          <div class="award-row">
+            <div class="award-pip">&#x2B50;</div>
+            <div class="award-text"><strong>Top Service Employee &mdash; 2026</strong>Consecutive recognition for sustained excellence in service delivery</div>
+          </div>
+        </div>
+        <div class="dark-card">
+          <div class="dark-card-title">&#x1F4DC; Certifications</div>
+          <div class="cert-row">
+            <div class="cert-icon">&#x1F4CA;</div>
+            <div>
+              <div class="cert-name">Prepare Data for Exploration</div>
+              <div class="cert-provider">Coursera &middot; Authorized by Google</div>
+              <a href="https://www.coursera.org/account/accomplishments/certificate/ETT2RRSK9EEY" target="_blank" class="cert-link">View Certificate</a>
+            </div>
+          </div>
+          <div class="cert-row">
+            <div class="cert-icon">&#x1F50D;</div>
+            <div>
+              <div class="cert-name">Business Analysis &amp; Process Management</div>
+              <div class="cert-provider">Coursera</div>
+              <a href="https://www.coursera.org/account/accomplishments/certificate/ZSTWJU284FZJ" target="_blank" class="cert-link">View Certificate</a>
+            </div>
+          </div>
+          <div class="cert-row">
+            <div class="cert-icon">&#x1F504;</div>
+            <div>
+              <div class="cert-name">Agile with Atlassian Jira</div>
+              <div class="cert-provider">Coursera</div>
+              <a href="https://www.coursera.org/account/accomplishments/certificate/CNYUL2AF4J83" target="_blank" class="cert-link">View Certificate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="s-label">002 &mdash; Experience</div>
+    <h2 class="s-title">Where I've built<br><em>things that matter</em></h2>
+    <div class="exp-wrap reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Business Analyst</div>
+          <div class="exp-co">Restroworks &middot; Delhi, India</div>
+        </div>
+        <div class="exp-period">Oct 2023 &mdash; Present</div>
+      </div>
+      <div class="exp-body">
+        <div class="exp-item"><div class="exp-dot"></div><div class="exp-item-text">Led <strong>3&ndash;4 parallel product initiatives</strong> from discovery to rollout using Agile/Scrum, resulting in a <strong>25% improvement in release cycle speed</strong> and measurably stronger cross-team collaboration.</div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div class="exp-item-text">Partnered with global clients to define <strong>KPIs, analytics models, and operational insights</strong> for <strong>20,000+ outlets worldwide</strong>. Built compliance-driven BIR reporting modules achieving <strong>100% regulatory compliance</strong> and saving 10+ hours/month in manual reconciliations.</div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div class="exp-item-text">Managed <strong>80+ integrations</strong> including e-commerce, accounting, and delivery platforms &mdash; Swiggy, Bolt, Zomato, Dineout, Rapido, Uber Eats, Grubhub, Keeta, Eatapp, Capillary, Karnival, and more &mdash; impacting over <strong>10,000 customers</strong> globally.</div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div class="exp-item-text">Designed and implemented <strong>payment workflows</strong> (pre-auth, post-auth, digital wallets, gift cards, tip handling) integrated with <strong>Fiserv</strong>, reducing transaction failures by <strong>30%</strong> and ensuring compliance across US and international markets.</div></div>
+        <div class="exp-item"><div class="exp-dot"></div><div class="exp-item-text">Spearheaded adoption of <strong>Notion + Notaku</strong> for enterprise product documentation, cutting client and employee onboarding time by <strong>40%</strong>.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <div class="s-label">003 &mdash; Impact</div>
+    <h2 class="s-title">Numbers that tell<br>the <em>real story</em></h2>
+    <div class="impact-grid">
+      <div class="impact-card reveal"><div class="impact-card-bg">&#x2193;</div><span class="impact-num" data-target="30" data-suffix="%">30%</span><div class="impact-label">Reduction in payment transaction failures via Fiserv workflow redesign</div></div>
+      <div class="impact-card reveal reveal-d1"><div class="impact-card-bg">&#x2713;</div><span class="impact-num" data-target="100" data-suffix="%">100%</span><div class="impact-label">Regulatory compliance achieved for Philippines BIR tax reporting</div></div>
+      <div class="impact-card reveal reveal-d2"><div class="impact-card-bg">&#x26A1;</div><span class="impact-num" data-target="25" data-suffix="%">25%</span><div class="impact-label">Faster product release cycles through Agile process improvements</div></div>
+      <div class="impact-card reveal"><div class="impact-card-bg">&#x1F4D6;</div><span class="impact-num" data-target="40" data-suffix="%">40%</span><div class="impact-label">Faster onboarding via enterprise documentation overhaul with Notion</div></div>
+      <div class="impact-card reveal reveal-d1"><div class="impact-card-bg">&#x1F517;</div><span class="impact-num" data-target="80" data-suffix="+">80+</span><div class="impact-label">Integrations managed across payments, e-commerce &amp; accounting</div></div>
+      <div class="impact-card reveal reveal-d2"><div class="impact-card-bg">&#x23F1;</div><span class="impact-num" data-target="10" data-suffix="h+">10h+</span><div class="impact-label">Monthly hours saved per client in manual reconciliation via automation</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<div id="platforms">
+  <div class="marquee-heading">Platforms &amp; Integrations I've Worked With</div>
+  <div class="marquee-wrap">
+    <div class="marquee-row">
+      <span class="pill">Swiggy</span><span class="pill">Zomato</span><span class="pill">Bolt</span><span class="pill">Dineout</span><span class="pill">Rapido</span><span class="pill">Uber Eats</span><span class="pill">Grubhub</span><span class="pill">Keeta</span><span class="pill">Eatapp</span><span class="pill">Capillary</span><span class="pill">Karnival</span><span class="pill">Fiserv</span><span class="pill">Stripe</span><span class="pill">Adyen</span><span class="pill">Fiscal Integrations</span><span class="pill">R365</span><span class="pill">Notion</span><span class="pill">Notaku</span><span class="pill">JIRA</span><span class="pill">DevRev</span>
+      <span class="pill">Swiggy</span><span class="pill">Zomato</span><span class="pill">Bolt</span><span class="pill">Dineout</span><span class="pill">Rapido</span><span class="pill">Uber Eats</span><span class="pill">Grubhub</span><span class="pill">Keeta</span><span class="pill">Eatapp</span><span class="pill">Capillary</span><span class="pill">Karnival</span><span class="pill">Fiserv</span><span class="pill">Stripe</span><span class="pill">Adyen</span><span class="pill">Fiscal Integrations</span><span class="pill">R365</span><span class="pill">Notion</span><span class="pill">Notaku</span><span class="pill">JIRA</span><span class="pill">DevRev</span>
+    </div>
+    <div class="marquee-row">
+      <span class="pill">Postman</span><span class="pill">Figma</span><span class="pill">Lucidchart</span><span class="pill">Balsamiq</span><span class="pill">SQL</span><span class="pill">API Contracts</span><span class="pill">Pre-Auth Flows</span><span class="pill">Post-Auth Flows</span><span class="pill">Digital Wallets</span><span class="pill">Gift Cards</span><span class="pill">Bar Tab Mgmt</span><span class="pill">Tip Handling</span><span class="pill">BIR Compliance</span><span class="pill">Audit Logs</span><span class="pill">E-Journals</span><span class="pill">Agile/Scrum</span><span class="pill">BI Dashboards</span><span class="pill">KPI Frameworks</span>
+      <span class="pill">Postman</span><span class="pill">Figma</span><span class="pill">Lucidchart</span><span class="pill">Balsamiq</span><span class="pill">SQL</span><span class="pill">API Contracts</span><span class="pill">Pre-Auth Flows</span><span class="pill">Post-Auth Flows</span><span class="pill">Digital Wallets</span><span class="pill">Gift Cards</span><span class="pill">Bar Tab Mgmt</span><span class="pill">Tip Handling</span><span class="pill">BIR Compliance</span><span class="pill">Audit Logs</span><span class="pill">E-Journals</span><span class="pill">Agile/Scrum</span><span class="pill">BI Dashboards</span><span class="pill">KPI Frameworks</span>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="s-label">004 &mdash; Skills</div>
+    <h2 class="s-title">Tools of the <em>trade</em></h2>
+    <div class="skills-layout">
+      <div class="skill-block reveal">
+        <div class="skill-block-title">Core BA Skills</div>
+        <div class="tags">
+          <span class="tag">Requirement Gathering</span><span class="tag">BRD / PRD / FRD</span><span class="tag">User Stories</span><span class="tag">Process Mapping</span><span class="tag">Workflow Design</span><span class="tag">Stakeholder Mgmt</span><span class="tag">UAT Coordination</span><span class="tag">Gap Analysis</span><span class="tag">Acceptance Criteria</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d1">
+        <div class="skill-block-title">Domain Expertise</div>
+        <div class="tags">
+          <span class="tag">POS Systems</span><span class="tag">Payment Gateways</span><span class="tag">Pre/Post Auth</span><span class="tag">Digital Wallets</span><span class="tag">Compliance Reporting</span><span class="tag">Restaurant Tech</span><span class="tag">E-commerce Integrations</span><span class="tag">Accounting Integrations</span><span class="tag">Fiscal Integrations</span>
+        </div>
+      </div>
+      <div class="skill-block reveal">
+        <div class="skill-block-title">Tools &amp; Technical</div>
+        <div class="tags">
+          <span class="tag">JIRA</span><span class="tag">DevRev</span><span class="tag">SQL</span><span class="tag">Postman</span><span class="tag">Figma</span><span class="tag">Lucidchart</span><span class="tag">Balsamiq</span><span class="tag">Notion</span><span class="tag">API Contracts</span><span class="tag">BI Tools</span>
+        </div>
+      </div>
+      <div class="skill-block reveal reveal-d1">
+        <div class="skill-block-title">Methodologies</div>
+        <div class="tags">
+          <span class="tag">Agile / Scrum</span><span class="tag">Sprint Planning</span><span class="tag">Backlog Grooming</span><span class="tag">Data Analysis</span><span class="tag">KPI Definition</span><span class="tag">Cross-functional Leadership</span><span class="tag">Product Discovery</span><span class="tag">Go-Live Support</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="s-label">005 &mdash; Contact</div>
+    <h2 class="s-title">Let's build something<br><em>great together</em></h2>
+    <p class="contact-desc">Open to Business Analyst, Product Analyst, and Product Manager roles &mdash; SaaS, fintech, or enterprise tech. Available anywhere.</p>
+    <div class="contact-cards">
+      <a href="mailto:shashanklfs3407@gmail.com" class="c-card"><span class="c-icon">&#x2709;</span>shashanklfs3407@gmail.com</a>
+      <a href="tel:+917462892676" class="c-card"><span class="c-icon">&#x1F4DE;</span>+91 7462892676</a>
+      <a href="https://www.linkedin.com/in/chvshashank/" target="_blank" class="c-card"><span class="c-icon">in</span>linkedin.com/in/chvshashank</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="f-name">Chada Venkatesh Shashank</span>
+  <span class="f-copy">&#x00A9; 2026 &middot; Delhi, India</span>
+</footer>
+
+<script>
+// Custom cursor
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=(mx-5)+'px';cursor.style.top=(my-5)+'px'});
+(function animRing(){rx+=(mx-rx-18)*0.12;ry+=(my-ry-18)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing)})();
+document.querySelectorAll('a,button,.impact-card,.skill-block,.dark-card,.c-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform='scale(2.5)';ring.style.transform='scale(1.5)';ring.style.opacity='0.3'});
+  el.addEventListener('mouseleave',()=>{cursor.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.opacity='0.6'});
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>40));
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Counter animation
+function animCount(el,target,suffix){
+  let start=null;
+  const step=ts=>{
+    if(!start)start=ts;
+    const p=Math.min((ts-start)/1800,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(eased*target)+suffix;
+    if(p<1)requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const cObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.impact-num[data-target]').forEach(el=>{
+        animCount(el,parseInt(el.dataset.target),el.dataset.suffix);
+      });
+      cObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('#impact').forEach(el=>cObs.observe(el));
+</script>
+</body>
+</html>
